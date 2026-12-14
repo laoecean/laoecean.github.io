@@ -1,0 +1,196 @@
+/* =========================================================
+   Halaman Gallery.
+   Dipakai bersama style.css (style.css dimuat lebih dulu).
+   ========================================================= */
+
+/* ---------- Menu aktif ---------- */
+nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ---------- Kepala halaman ---------- */
+.page-head {
+  margin-bottom: 40px;
+}
+
+.page-head h1 {
+  margin-bottom: 12px;
+}
+
+.page-head p {
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+/* =========================================================
+   SUSUN GAMBAR (baris bertinggi sama, lebar mengikuti bentuk gambar)
+   ========================================================= */
+.gallery {
+  --row-h: 240px;            /* tinggi ideal tiap baris */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* supaya baris terakhir tidak ditarik melebar */
+.gallery::after {
+  content: "";
+  flex-grow: 1000000;
+}
+
+.art {
+  --r: 1.5;                  /* rasio lebar:tinggi, diisi otomatis oleh JavaScript */
+  flex-grow: calc(var(--r) * 100);
+  flex-basis: calc(var(--r) * var(--row-h));
+  min-height: 120px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+  cursor: zoom-in;
+  font: inherit;
+  transition: transform 0.2s;
+}
+
+.art:hover {
+  transform: translateY(-3px);
+}
+
+.art:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   LIGHTBOX (gambar membesar)
+   ========================================================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 20px 32px;
+  background: rgba(24, 36, 34, 0.94);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lb-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+.lb-img {
+  max-width: min(92vw, 1100px);
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.lb-caption {
+  margin-top: 14px;
+  color: var(--line);
+  font-size: 0.95rem;
+  text-align: center;
+  max-width: 60ch;
+}
+
+.lb-caption[hidden] {
+  display: none;
+}
+
+.lb-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lb-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.lb-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.lb-close {
+  top: 14px;
+  right: 14px;
+}
+
+.lb-prev {
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-next {
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* =========================================================
+   TABLET & HP
+   ========================================================= */
+@media (max-width: 900px) {
+  .gallery {
+    --row-h: 200px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery {
+    --row-h: 170px;
+    gap: 10px;
+  }
+
+  .lb-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* di HP panah dipindah ke bawah supaya tidak menutupi gambar */
+  .lb-prev,
+  .lb-next {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .lb-btn {
+    transition: none;
+  }
+}

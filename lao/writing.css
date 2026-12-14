@@ -1,0 +1,136 @@
+/* =========================================================
+   Tambahan untuk halaman Writing & halaman baca.
+   Dipakai bersama style.css (style.css dimuat lebih dulu).
+   ========================================================= */
+
+/* ---------- Menu yang sedang aktif ---------- */
+nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ---------- Kepala halaman ---------- */
+.page-head {
+  margin-bottom: 40px;
+}
+
+.page-head h1 {
+  margin-bottom: 12px;
+}
+
+.page-head p {
+  color: var(--muted);
+  max-width: 55ch;
+}
+
+/* ---------- Daftar tulisan ---------- */
+.writing-list {
+  border-bottom: 1px solid var(--line);
+}
+
+.piece {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 4px 24px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+
+.piece-num {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.piece h2 {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  margin-bottom: 8px;
+}
+
+.piece p {
+  color: var(--muted);
+  max-width: 60ch;
+  margin-bottom: 14px;
+}
+
+.read-link {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.read-link:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Halaman baca ---------- */
+.reading {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 36px;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.reading h1 {
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  margin-bottom: 10px;
+}
+
+.reading .meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reading p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-bottom: 1.5em;
+}
+
+/* Untuk puisi: baris baru di HTML ikut tampil, tiap bait diberi jarak */
+.reading .poem {
+  white-space: pre-line;
+  line-height: 2;
+  margin-bottom: 2.2em;
+  padding-left: 20px;
+  border-left: 2px solid var(--line);
+}
+
+/* Pemisah antar-adegan pada cerpen */
+.reading .scene-break {
+  text-align: center;
+  color: var(--muted);
+  letter-spacing: 0.6em;
+  margin: 2.4em 0;
+}
+
+.reading-end {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- HP ---------- */
+@media (max-width: 768px) {
+  .piece {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 26px 0;
+  }
+}
